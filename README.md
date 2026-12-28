@@ -7557,7 +7557,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-290. ### What happens if you return a Promise from useEffect??
+290. ### What happens if you return a Promise from useEffect?
       You should NOT return a Promise from useEffect. React expects the function passed to useEffect to return either nothing (undefined) or a cleanup function (synchronous function). i.e, It does not expect or handle a returned Promise. If you still return a Promise, React will ignore it silently, and it may lead to bugs or warnings in strict mode.
 
       **Incorrect:**
@@ -7580,7 +7580,7 @@ Technically it is possible to write nested function components but it is not sug
       ```
 **[⬆ Back to Top](#table-of-contents)**
 
-290. ### Can you have multiple useEffect hooks in a single component?
+291. ### Can you have multiple useEffect hooks in a single component?
       Yes, multiple useEffect hooks are allowed and recommended when you want to separate concerns.
 
       ```jsx
@@ -7596,7 +7596,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-291. ### How to prevent infinite loops with useEffect?
+292. ### How to prevent infinite loops with useEffect?
         Infinite loops happen when the effect updates state that’s listed in its own dependency array, which causes the effect to re-run, updating state again and so on.
         
         **Infinite loop scenario:**
@@ -7615,7 +7615,7 @@ Technically it is possible to write nested function components but it is not sug
         ```
 **[⬆ Back to Top](#table-of-contents)**
 
-292. ### What are the usecases of useLayoutEffect?
+293. ### What are the usecases of useLayoutEffect?
       You need to use `useLayoutEffect` when your effect **must run before the browser paints**, such as:
 
       *   **Reading layout measurements** (e.g., element size, scroll position)
@@ -7636,7 +7636,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-293. ### How does useLayoutEffect work during server-side rendering (SSR)?
+294. ### How does useLayoutEffect work during server-side rendering (SSR)?
 
      The `useLayoutEffect` hook does **not run on the server**, because there is no DOM. React issues a warning in server environments like Next.js if `useLayoutEffect` is used directly.
 
@@ -7651,7 +7651,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)** 
 
-294. ### What happens if you use useLayoutEffect for non-layout logic?
+295. ### What happens if you use useLayoutEffect for non-layout logic?
       Using `useLayoutEffect` for logic **unrelated to layout or visual DOM changes** (such as logging, data fetching, or analytics) is **not recommended**. It can lead to **performance issues** or even unexpected behavior.
 
       **Example: Anti-pattern**
@@ -7665,7 +7665,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)** 
 
-295. ### How does useLayoutEffect cause layout thrashing?
+296. ### How does useLayoutEffect cause layout thrashing?
       The `useLayoutEffect` can **cause layout thrashing** when you **repeatedly read and write to the DOM** in ways that force the browser to recalculate layout multiple times per frame. This is because `useLayoutEffect` runs _before the browser paints_, these reflows happen _synchronously_, blocking rendering and degrading performance.
 
       **Example:**
@@ -7688,7 +7688,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)** 
 
-296. ### How Do You Use useRef to Access a DOM Element in React? Give an example.
+297. ### How Do You Use useRef to Access a DOM Element in React? Give an example.
         The `useRef` hook is commonly used in React to directly reference and interact with DOM elements — like focusing an input, scrolling to a section, or controlling media elements.
         
         When you assign a ref to a DOM element using useRef, React gives you access to the underlying DOM node via the .current property of the ref object.
@@ -7717,7 +7717,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-297. ### Can you use useRef to persist values across renders??
+298. ### Can you use useRef to persist values across renders?
         Yes, you can use `useRef` to persist values across renders in React. Unlike `useState`, changing `.current` does not cause re-renders, but the value is preserved across renders.
         
         **Example:**
@@ -7734,7 +7734,7 @@ Technically it is possible to write nested function components but it is not sug
         ```
 **[⬆ Back to Top](#table-of-contents)**
 
-298. ###  Can useRef be used to store previous values?
+299. ###  Can useRef be used to store previous values?
         Yes, `useRef` is a common pattern when you want to compare current and previous props or state without causing re-renders.
         
         **Example: Storing previous state value**
@@ -7763,7 +7763,7 @@ Technically it is possible to write nested function components but it is not sug
      
 **[⬆ Back to Top](#table-of-contents)**
 
-299. ### Is it possible to access a ref in the render method?
+300. ### Is it possible to access a ref in the render method?
         Yes, you can access a ref in the render method, but what you get from it depends on how you're using the ref and when in the component lifecycle you're rendering.
         
         For example, when using ref to access a DOM node (e.g., divRef.current), it's not immediately available on the first render.
@@ -7776,7 +7776,7 @@ Technically it is possible to write nested function components but it is not sug
      
 **[⬆ Back to Top](#table-of-contents)**
 
-300. ### What are the common usecases of useRef hook?
+301. ### What are the common usecases of useRef hook?
       Some of the common cases are:
       *   Automatically focus an input when a component mounts.
       *   Scroll to a specific element.
@@ -7786,7 +7786,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-301. ### What is useImperativeHandle Hook? Give an example.
+302. ### What is useImperativeHandle Hook? Give an example.
       `useImperativeHandle` is a React Hook that allows a **child component** to expose **custom functions or properties** to its **parent component**, when using `ref`.
       It is typically used with `forwardRef` and is very useful in cases like **modals**, **dialogs**, **custom inputs**, etc., where the parent needs to **control behavior imperatively** (e.g., open, close, reset).
 
@@ -7847,7 +7847,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-302. ### When should you use useImperativeHandle?
+303. ### When should you use useImperativeHandle?
       The useImperativeHandler hook will be used in below cases:
 
       *   You want to expose **imperative methods** from a child component 
@@ -7859,12 +7859,12 @@ Technically it is possible to write nested function components but it is not sug
   
 **[⬆ Back to Top](#table-of-contents)**
 
-303. ### Is that possible to use useImperativeHandle without forwardRef?
+304. ### Is that possible to use useImperativeHandle without forwardRef?
         **No.** `useImperativeHandle` only works when the component is wrapped in `forwardRef`. It's the combination that allows parent components to use a `ref` on a function component.
 
 **[⬆ Back to Top](#table-of-contents)**
 
-304. ### How is useMemo different from useCallback?
+305. ### How is useMemo different from useCallback?
      The following table compares both useMemo and useCallback:
 
       | Feature | `useMemo` | `useCallback` |
@@ -7881,7 +7881,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-305. ### Does useMemo prevent re-rendering of child components?
+306. ### Does useMemo prevent re-rendering of child components?
 
         The `useMemo` hook **does not directly prevent re-rendering of child components**. Its main purpose is to memoize the result of an expensive computation so that it doesn’t get recalculated unless its dependencies change. While this can improve performance, it doesn’t inherently control whether a child component re-renders.
         
@@ -7889,7 +7889,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-306. ### What is `useCallback` and why is it used?
+307. ### What is `useCallback` and why is it used?
 
         The `useCallback` is a React Hook used to memoize **function definitions** between renders. It returns the same function reference unless its dependencies change. This is especially useful when passing callbacks to optimized child components (e.g. those wrapped in `React.memo`) to prevent unnecessary re-renders.
         
@@ -7905,7 +7905,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-307. ### What are Custom React Hooks, and How Can You Develop One?
+308. ### What are Custom React Hooks, and How Can You Develop One?
 
       **Custom Hooks** in React are JavaScript functions that allow you to **extract and reuse component logic** using React’s built-in Hooks like `useState`, `useEffect`, etc.
 
@@ -8442,7 +8442,7 @@ Technically it is possible to write nested function components but it is not sug
 
 **[⬆ Back to Top](#table-of-contents)**
 
-317. ### What are the differences between useEffect and useEvent (experimental)?
+318. ### What are the differences between useEffect and useEvent (experimental)?
 
      `useEvent` is an **experimental hook** (not yet stable in React) designed to solve the problem of creating **stable event handlers** that always access the latest props and state without causing re-renders or needing to be in dependency arrays.
 
